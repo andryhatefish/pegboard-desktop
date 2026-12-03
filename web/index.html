@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="retro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LofiDesk</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- Grid Utama Dashboard Retro Pegboard -->
+  <main class="dashboard">
+    <!-- Header Atas: Tanggal + Jam Digital + Rak Ilustrasi + Settings -->
+    <header class="card hero-card">
+      <div class="clock-block">
+        <div id="clock-time" class="clock-time">00:00</div>
+        <div id="clock-date" class="clock-date">Memuat tanggal...</div>
+      </div>
+
+      <div class="retro-shelf-props" aria-hidden="true">
+        <svg viewBox="0 0 420 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Rak Kayu -->
+          <rect x="4" y="54" width="412" height="10" rx="3" fill="#c98e4b" stroke="#231f1d" stroke-width="2" />
+          <rect x="26" y="64" width="12" height="4" fill="#8b5a2b" stroke="#231f1d" stroke-width="1.5" />
+          <rect x="382" y="64" width="12" height="4" fill="#8b5a2b" stroke="#231f1d" stroke-width="1.5" />
+          <!-- Pot Tanaman -->
+          <path d="M22 36H48L44 54H26L22 36Z" fill="#e07a5f" stroke="#231f1d" stroke-width="2" />
+          <path d="M35 36C35 24 25 18 22 24C28 28 32 32 35 36Z" fill="#6ab04c" stroke="#231f1d" stroke-width="1.8" />
+          <path d="M35 36C35 20 46 16 49 23C43 27 38 31 35 36Z" fill="#78c850" stroke="#231f1d" stroke-width="1.8" />
+          <path d="M35 36V14" stroke="#231f1d" stroke-width="1.8" stroke-linecap="round" />
+          <!-- Tempat Pensil -->
+          <rect x="76" y="30" width="22" height="24" rx="3" fill="#74b9ff" stroke="#231f1d" stroke-width="2" />
+          <path d="M81 30L79 16L84 16L85 30" fill="#ffeaa7" stroke="#231f1d" stroke-width="1.5" />
+          <path d="M88 30L90 14L95 15L92 30" fill="#ff7675" stroke="#231f1d" stroke-width="1.5" />
+          <!-- Mug Smiley -->
+          <rect x="122" y="32" width="24" height="22" rx="4" fill="#ffe066" stroke="#231f1d" stroke-width="2" />
+          <path d="M146 37H151C153 37 154 39 154 42C154 45 153 47 151 47H146" stroke="#231f1d" stroke-width="2" />
+          <circle cx="130" cy="41" r="1.5" fill="#231f1d" />
+          <circle cx="138" cy="41" r="1.5" fill="#231f1d" />
+          <path d="M130 45C132 47 136 47 138 45" stroke="#231f1d" stroke-width="1.6" stroke-linecap="round" />
+          <!-- Kamera Retro -->
+          <rect x="182" y="28" width="38" height="26" rx="5" fill="#a8dadc" stroke="#231f1d" stroke-width="2" />
+          <rect x="190" y="23" width="14" height="5" rx="2" fill="#fdf5e6" stroke="#231f1d" stroke-width="1.8" />
+          <circle cx="201" cy="41" r="8" fill="#2b2d42" stroke="#231f1d" stroke-width="2" />
+          <circle cx="201" cy="41" r="4" fill="#74b9ff" />
+          <circle cx="213" cy="34" r="2.2" fill="#e63946" />
+          <!-- Tumpukan Buku -->
+          <rect x="248" y="44" width="44" height="10" rx="2" fill="#f3a6b8" stroke="#231f1d" stroke-width="2" />
+          <rect x="252" y="34" width="38" height="10" rx="2" fill="#a3d9a5" stroke="#231f1d" stroke-width="2" />
+          <rect x="256" y="24" width="32" height="10" rx="2" fill="#74b9ff" stroke="#231f1d" stroke-width="2" />
+          <!-- Kaktus -->
+          <path d="M324 40H344L341 54H327L324 40Z" fill="#e07a5f" stroke="#231f1d" stroke-width="2" />
+          <rect x="330" y="20" width="8" height="20" rx="4" fill="#55a630" stroke="#231f1d" stroke-width="1.8" />
+          <path d="M330 30H326C324 30 324 25 326 25" stroke="#55a630" stroke-width="4" stroke-linecap="round" />
+          <path d="M338 28H342C344 28 344 23 342 23" stroke="#55a630" stroke-width="4" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <div class="toolbar">
+        <button id="btn-settings" class="icon-btn" title="Pengaturan Google Calendar">⚙</button>
+      </div>
+    </header>
+
+    <!-- KOLOM 1: Clipboard To-Do List -->
+    <section class="card todo-card">
+      <div class="retro-clip" aria-hidden="true"></div>
+      <div class="card-head">
+        <h2>To-Do List <span id="todo-count" class="badge">0</span></h2>
+        <button id="btn-clear-done" class="mini-pill">Bersihkan selesai</button>
+      </div>
+      <form id="todo-form" class="todo-form">
+        <button type="button" id="todo-prio-btn" class="prio-dot prio-normal" title="Ubah prioritas (Normal / Tinggi / Santai)"></button>
+        <input id="todo-input" type="text" placeholder="Tambah tugas baru lalu tekan Enter..." autocomplete="off" />
+        <button type="submit" class="add-btn" title="Tambah tugas">+</button>
+      </form>
+      <ul id="todo-list" class="todo-list"></ul>
+    </section>
+
+    <!-- KOLOM 2 ATAS: Polaroid Gantung + Sticky Notes -->
+    <section class="card notes-card">
+      <div class="retro-polaroids" aria-hidden="true">
+        <div class="polaroid-string"></div>
+        <div class="polaroid p1"><span class="polaroid-pic pic-sunset"></span></div>
+        <div class="polaroid p2"><span class="polaroid-pic pic-blossom"></span></div>
+        <div class="polaroid p3"><span class="polaroid-pic pic-sea"></span></div>
+      </div>
+      <div class="card-head">
+        <h2>Sticky Notes <span id="save-indicator" class="muted-text"></span></h2>
+        <button id="btn-add-note" class="mini-pill accent-pill">+ Catatan</button>
+      </div>
+      <div id="notes-grid" class="notes-grid"></div>
+    </section>
+
+    <!-- KOLOM 2 BAWAH: Quote Bunga & Progress Harian -->
+    <section class="retro-mid-bottom">
+      <button id="retro-quote-card" class="retro-quote-card" type="button" title="Klik untuk ganti kutipan">
+        <svg class="retro-flower" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="14" r="10" fill="#f3a6b8" stroke="#231f1d" stroke-width="2" />
+          <circle cx="49" cy="26" r="10" fill="#f3a6b8" stroke="#231f1d" stroke-width="2" />
+          <circle cx="43" cy="46" r="10" fill="#f3a6b8" stroke="#231f1d" stroke-width="2" />
+          <circle cx="21" cy="46" r="10" fill="#f3a6b8" stroke="#231f1d" stroke-width="2" />
+          <circle cx="15" cy="26" r="10" fill="#f3a6b8" stroke="#231f1d" stroke-width="2" />
+          <circle cx="32" cy="32" r="9" fill="#ffe066" stroke="#231f1d" stroke-width="2" />
+        </svg>
+        <div id="retro-quote-text" class="retro-quote-text">
+          <strong>pelan-pelan</strong>
+          <span>asal jalan terus</span>
+        </div>
+      </button>
+
+      <div class="retro-progress-card">
+        <div class="retro-prog-title">progress</div>
+        <ul class="retro-prog-list">
+          <li><span class="prog-dot d-green"></span><span id="prog-done">0 tugas beres</span></li>
+          <li><span class="prog-dot d-orange"></span><span id="prog-pending">0 tugas tersisa</span></li>
+          <li><span class="prog-dot d-blue"></span><span id="prog-agenda">0 agenda hari ini</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- KOLOM 3: Kalender Dinding Retro + Google Calendar Agenda -->
+    <section class="card calendar-card">
+      <div class="card-head">
+        <div class="cal-nav">
+          <button id="cal-prev" class="mini-btn" title="Bulan sebelumnya">‹</button>
+          <h2 id="cal-month-label">Bulan</h2>
+          <button id="cal-next" class="mini-btn" title="Bulan berikutnya">›</button>
+          <button id="cal-today" class="mini-pill">Hari ini</button>
+        </div>
+        <button id="btn-sync" class="mini-pill" title="Sinkronkan Google Calendar sekarang">↻ Sync</button>
+      </div>
+
+      <div class="cal-weekdays">
+        <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+      </div>
+      <div id="cal-grid" class="cal-grid"></div>
+
+      <div class="agenda-section">
+        <div class="agenda-head">
+          <h3 id="agenda-title">Agenda Terdekat</h3>
+          <span id="sync-status" class="muted-text"></span>
+        </div>
+        <div id="agenda-list" class="agenda-list"></div>
+      </div>
+    </section>
+
+    <!-- KOLOM 4 ATAS: Zona Khusus Ikon App & Folder Desktop -->
+    <aside class="folder-zone">
+      <div class="folder-header">
+        <span class="zone-dot"></span>
+        <span>APPS &amp; FOLDERS</span>
+      </div>
+      <div class="folder-hint">Taruh ikon aplikasi &amp; folder Desktop Windows di area ini</div>
+    </aside>
+
+    <!-- KOLOM 4 BAWAH: Jendela Langit Retro -->
+    <aside class="retro-window-card" aria-hidden="true">
+      <div class="retro-arch-window">
+        <div class="arch-sky">
+          <span class="arch-cloud c1"></span>
+          <span class="arch-cloud c2"></span>
+          <div class="arch-sea"></div>
+        </div>
+        <div class="arch-frame-v"></div>
+        <div class="arch-frame-h"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Rak Bawah + Kucing Kaliko -->
+  <div class="retro-cat-shelf" aria-hidden="true">
+    <div id="retro-cat" class="retro-cat" title="Klik maskot!">
+      <span id="cat-bubble" class="cat-bubble hidden">♥</span>
+      <img id="custom-mascot-img" class="custom-mascot-img hidden" alt="Maskot" />
+      <svg id="default-cat-svg" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14 28C6 26 4 16 10 14" stroke="#231f1d" stroke-width="4.5" stroke-linecap="round" />
+        <path d="M14 28C6 26 4 16 10 14" stroke="#e07a5f" stroke-width="2.5" stroke-linecap="round" />
+        <ellipse cx="30" cy="28" rx="16" ry="10" fill="#fffaf0" stroke="#231f1d" stroke-width="2" />
+        <path d="M22 20C28 19 32 23 28 28C23 29 19 25 22 20Z" fill="#e8923a" />
+        <path d="M32 24C37 22 41 26 38 32C34 33 30 29 32 24Z" fill="#3d342f" />
+        <rect x="20" y="34" width="4" height="8" rx="2" fill="#fffaf0" stroke="#231f1d" stroke-width="1.8" />
+        <rect x="36" y="34" width="4" height="8" rx="2" fill="#fffaf0" stroke="#231f1d" stroke-width="1.8" />
+        <circle cx="46" cy="20" r="10" fill="#fffaf0" stroke="#231f1d" stroke-width="2" />
+        <path d="M38 14L40 5L45 11Z" fill="#e8923a" stroke="#231f1d" stroke-width="1.8" stroke-linejoin="round" />
+        <path d="M47 11L53 5L54 14Z" fill="#3d342f" stroke="#231f1d" stroke-width="1.8" stroke-linejoin="round" />
+        <circle cx="43" cy="20" r="1.4" fill="#231f1d" />
+        <circle cx="50" cy="20" r="1.4" fill="#231f1d" />
+        <ellipse cx="47" cy="23" rx="1.6" ry="1.1" fill="#f3a6b8" />
+      </svg>
+    </div>
+    <div class="retro-bottom-plank"></div>
+  </div>
+
+  <!-- Toast Undo Hapus Todo -->
+  <div id="undo-toast" class="undo-toast hidden" role="status" aria-live="polite">
+    <span id="undo-msg">Tugas dihapus</span>
+    <button id="btn-undo-todo" class="mini-pill accent-pill" type="button">Urungkan</button>
+  </div>
+
+  <!-- Modal Pengaturan Google Calendar -->
+  <div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-title">Pengaturan LofiDesk</h3>
+        <button id="btn-close-modal" class="mini-btn" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-group">
+          <div class="row-between">
+            <label class="setting-label">Sumber Google Calendar (Secret iCal URL)</label>
+            <button id="btn-add-cal" class="mini-pill accent-pill" type="button">+ Tambah Kalender</button>
+          </div>
+          <div id="cal-sources-list" class="cal-sources-list"></div>
+          <p class="hint">Buka Google Calendar → Setelan → pilih kalender → Integrasikan kalender → salin <strong>Alamat rahasia dalam format iCal</strong>.</p>
+        </div>
+
+        <div class="setting-group">
+          <div class="row-between">
+            <label class="setting-label">Kustomisasi Warna</label>
+            <button id="btn-reset-theme" class="mini-pill" type="button">Reset Default</button>
+          </div>
+          <div class="theme-section-title">Layout Utama</div>
+          <div class="theme-grid">
+            <label class="theme-item"><span>Background</span><input type="color" id="theme-bg" value="#e5aa2b" /></label>
+          </div>
+          <div class="theme-section-title">To-Do List</div>
+          <div class="theme-grid">
+            <label class="theme-item"><span>Background</span><input type="color" id="theme-todo-bg" value="#fffaf0" /></label>
+            <label class="theme-item"><span>Teks</span><input type="color" id="theme-todo-text" value="#231f1d" /></label>
+            <label class="theme-item"><span>Border</span><input type="color" id="theme-todo-border" value="#231f1d" /></label>
+          </div>
+          <div class="theme-section-title">Calendar</div>
+          <div class="theme-grid">
+            <label class="theme-item"><span>Header</span><input type="color" id="theme-cal-header" value="#e26d52" /></label>
+            <label class="theme-item"><span>Background</span><input type="color" id="theme-cal-bg" value="#fffaf0" /></label>
+            <label class="theme-item"><span>Teks</span><input type="color" id="theme-cal-text" value="#231f1d" /></label>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <div class="row-between">
+            <label class="setting-label">Gambar Maskot (Pengganti Kucing)</label>
+            <button id="btn-reset-mascot" class="mini-pill" type="button">Reset Kucing</button>
+          </div>
+          <div class="mascot-upload-row">
+            <input type="file" id="mascot-file-input" accept="image/*" class="input-field" />
+          </div>
+          <p class="hint">Pilih gambar PNG, JPG, GIF, atau SVG (maks 2MB). Disimpan di folder <code>data/</code>.</p>
+        </div>
+
+        <div class="setting-group">
+          <div class="row-between">
+            <label class="setting-label">3 Pas Foto Gantung (Polaroid)</label>
+            <button id="btn-reset-polaroids" class="mini-pill" type="button">Reset Foto</button>
+          </div>
+          <div class="theme-grid">
+            <label class="theme-item"><span>Foto 1</span><input type="file" id="polaroid-file-0" accept="image/*" /></label>
+            <label class="theme-item"><span>Foto 2</span><input type="file" id="polaroid-file-1" accept="image/*" /></label>
+            <label class="theme-item"><span>Foto 3</span><input type="file" id="polaroid-file-2" accept="image/*" /></label>
+          </div>
+          <p class="hint">Pilih gambar PNG/JPG/GIF/SVG (maks 2MB per foto). Disimpan di folder <code>data/</code>.</p>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">Lokasi Penyimpanan Data Aktif</label>
+          <div id="data-dir-display" class="path-box">-</div>
+          <p class="hint">Untuk sinkron ke Google Drive for Desktop, ubah nilai <code>"data_dir"</code> di file <code>settings.json</code> lalu restart LofiDesk.</p>
+        </div>
+        <div class="setting-group">
+          <div class="row-between">
+            <label class="setting-label">Update Aplikasi (<span id="app-version-text">v1.0.0</span>)</label>
+            <button id="btn-check-update" class="mini-pill accent-pill" type="button">Cek Update Terbaru</button>
+          </div>
+          <p id="update-status" class="hint">Mengunduh release terbaru dari GitHub.</p>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button id="btn-save-settings" class="primary-btn" type="button">Simpan &amp; Sinkronkan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

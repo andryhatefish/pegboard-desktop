@@ -1,0 +1,15 @@
+# Binaries & updater artifacts
+*.exe
+*.exe~
+*.old
+*.new
+
+# User data & local settings
+data/
+settings.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
