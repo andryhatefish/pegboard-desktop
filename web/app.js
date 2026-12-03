@@ -738,25 +738,48 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnUpdate = document.getElementById("btn-check-update");
   const updateStatus = document.getElementById("update-status");
   if (btnUpdate && updateStatus) {
+    let hideTimer = null;
+    const showStatus = (msg, autoHide = true) => {
+      updateStatus.textContent = msg;
+      updateStatus.style.display = "inline-flex";
+      if (hideTimer) clearTimeout(hideTimer);
+      if (autoHide) {
+        hideTimer = setTimeout(() => {
+          updateStatus.style.display = "none";
+        }, 4000);
+      }
+    };
+
     btnUpdate.addEventListener("click", async () => {
       btnUpdate.disabled = true;
-      updateStatus.textContent = "Mengecek update terbaru di GitHub...";
+      showStatus("Mengecek update...", false);
       try {
         const res = await fetch("/api/update", { method: "POST" });
         const data = await res.json();
         if (!res.ok || data.error) {
-          updateStatus.textContent = data.error || "Gagal mengecek update.";
+          showStatus(data.error || "Gagal mengecek update.");
         } else {
-          updateStatus.textContent = data.message || "Selesai.";
+          showStatus(data.message || "Selesai.", !data.updated);
           if (data.updated) {
             setTimeout(() => location.reload(), 2000);
           }
         }
       } catch (err) {
-        updateStatus.textContent = "Gagal menghubungi server lokal.";
+        showStatus("Gagal menghubungi server lokal.");
       } finally {
         btnUpdate.disabled = false;
       }
     });
+  }
+
+  // Bantu scroll di Lively Wallpaper jika wheel event tidak diteruskan ke container
+  const modalBody = document.querySelector(".modal-body");
+  if (modalBody) {
+    modalBody.addEventListener("wheel", (e) => {
+      if (e.deltaY !== 0) {
+        modalBody.scrollTop += e.deltaY;
+        e.preventDefault();
+      }
+    }, { passive: false });
   }
 });

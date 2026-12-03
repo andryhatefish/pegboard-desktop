@@ -56,6 +56,8 @@
       </div>
 
       <div class="toolbar">
+        <span id="update-status" class="mini-pill" style="display:none;"></span>
+        <button id="btn-check-update" class="icon-btn" title="Cek Update Terbaru">↻</button>
         <button id="btn-settings" class="icon-btn" title="Pengaturan Google Calendar">⚙</button>
       </div>
     </header>
@@ -264,13 +266,6 @@
           <label class="setting-label">Lokasi Penyimpanan Data Aktif</label>
           <div id="data-dir-display" class="path-box">-</div>
           <p class="hint">Untuk sinkron ke Google Drive for Desktop, ubah nilai <code>"data_dir"</code> di file <code>settings.json</code> lalu restart LofiDesk.</p>
-        </div>
-        <div class="setting-group">
-          <div class="row-between">
-            <label class="setting-label">Update Aplikasi (<span id="app-version-text">v1.0.0</span>)</label>
-            <button id="btn-check-update" class="mini-pill accent-pill" type="button">Cek Update Terbaru</button>
-          </div>
-          <p id="update-status" class="hint">Mengunduh release terbaru dari GitHub.</p>
         </div>
       </div>
       <div class="modal-foot">
